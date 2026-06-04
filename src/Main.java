@@ -1,20 +1,6 @@
 import java.util.*;
 
 public class Main {
-    static String bigMonsterSymbol = "MS";
-    static String smallMonsterSymbol = "ms";
-    static String playerSymbol = "p";
-    static String castleSymbol = "C";
-    static String airSymbol = "";
-    static int cellWidth = 4;
-    static int gridSize = 5;
-
-    static int castleX = 0;
-    static int castleY = 0;
-    static int playerDifficulty = 0;
-    static Player player;
-    static Coordinate[] monsterCoordinates = {};
-
     public static void main(String[] args) throws InterruptedException {
         // game startup
         if (!wantsToStartGame()) {
@@ -23,6 +9,7 @@ public class Main {
         }
 
         // game setup
+        int gridSize = 5;
         int difficulty = askDifficulty();
         RenderEngine engine = new RenderEngine();
         GameBoard board = new GameBoard(gridSize, gridSize * gridSize - gridSize - 1, difficulty);

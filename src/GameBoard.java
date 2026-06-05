@@ -9,17 +9,16 @@ public class GameBoard {
     private Player player;
 
     GameBoard(int size, int maximumMonsters, int difficulty) {
-        Random random = new Random();
         this.size = size;
         this.difficulty = difficulty;
-        this.castle = new CastleCell(new Coordinate(random.nextInt(size), 0));
-        this.player = new Player(new Coordinate(random.nextInt(size), size - 1));
+        this.castle = new CastleCell(new Coordinate(InputHelper.RANDOM.nextInt(size), 0));
+        this.player = new Player(new Coordinate(InputHelper.RANDOM.nextInt(size), size - 1));
 
         monsters = new Monster[]{};
         for (int i = 0; i < maximumMonsters; i++) {
-            Coordinate coordinate = new Coordinate(random.nextInt(size), random.nextInt(size));
+            Coordinate coordinate = new Coordinate(InputHelper.RANDOM.nextInt(size), InputHelper.RANDOM.nextInt(size));
             // 50% chance for this to be a big monster
-            Monster monster = random.nextInt(2) == 1 ? new BigMonster(coordinate) : new Monster(coordinate);
+            Monster monster = InputHelper.RANDOM.nextInt(2) == 1 ? new BigMonster(coordinate) : new Monster(coordinate);
             boolean isOnCastle = coordinate.x() == this.castle.getCoordinate().x() && coordinate.y() == this.castle.getCoordinate().y();
             boolean isOnPlayer = coordinate.x() == this.player.getCoordinate().x() && coordinate.y() == this.player.getCoordinate().y();
             boolean isNotOnMonster = Arrays.stream(monsters).noneMatch(c -> c.getCoordinate().x() == coordinate.x() && c.getCoordinate().y() == coordinate.y());

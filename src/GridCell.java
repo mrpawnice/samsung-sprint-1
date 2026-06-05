@@ -1,4 +1,4 @@
-public class GridCell {
+public abstract class GridCell {
     Coordinate coordinate;
     GridCell(Coordinate coordinate) {
         this.coordinate = coordinate;
@@ -7,8 +7,6 @@ public class GridCell {
     Coordinate getCoordinate() {
         return coordinate;
     }
-    String getSymbol() {
-        throw new NullPointerException();
-    }
+    abstract String getSymbol();
 }
 
